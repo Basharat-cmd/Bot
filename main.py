@@ -75,11 +75,22 @@ def on_click()-> bool:
     # just return
     return True
 
+
+
+
+import threading
+
+def start_task():
+    # Start a background thread
+    t = threading.Thread(target=on_click, daemon=True)
+    t.start()
+
+
 def main():
     root = Tk()
     root.title('Bot v0.0.1 preview')
     root.geometry('300x200')
-    button = Button(root, text="Start!", command=on_click)
+    button = Button(root, text="Start!", command=start_task)
     button.pack(pady=20)
     root.mainloop()
 
